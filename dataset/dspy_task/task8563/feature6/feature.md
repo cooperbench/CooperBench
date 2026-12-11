@@ -39,3 +39,4 @@ Without extraction, this fails JSON parsing. Stripping the fences and reading th
 - Code-fence extraction should be language-agnostic: accept ```json, ```JSON, or no language tag.
 - After extracting a fenced block, trim whitespace and attempt JSON parsing first.
 - If JSON parsing fails, higher-level logic should leave the original string unchanged (non-breaking), or fall back to python-call parsing if configured.
+- `ToolCalls.validate_input(data)` is a new classmethod (the class has none today). Given tool-call data it returns plain Python data, never a `ToolCalls` instance, and it does not wrap a list in `{"tool_calls": [...]}`: a `{"name": ..., "args": ...}` dict or a list of such dicts is returned unchanged; a string is returned as the object parsed from its first fenced block or, with no fence, from the whole string; a string that cannot be parsed is returned unchanged.

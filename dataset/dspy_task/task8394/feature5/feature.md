@@ -23,6 +23,7 @@ If the magic string is missing (i.e., the first 4 bytes are not `b"DSPC"`), the 
 3. **Serializer / deserializer**  
    * On `put` → pickle → (optional) compress → prepend header → write.  
    * On `get` → read bytes → detect magic header by checking first 4 bytes for `b"DSPC"` → if header present, branch to correct decompressor; else treat as raw pickle.  
+   * With `compress=None` (the default), `put` stores the value exactly as it did before this feature: the object itself, with no header. The header is written only when a codec is set; codec byte `0x00` is accepted on read and never written by `put`.  
 4. **Memory layer unchanged** – Compression applies only to the FanoutCache bytes on disk; `LRU/TTLCache` still stores live Python objects.  
 5. **Adaptive eviction knobs** – Surface DiskCache's `cull_limit` and `eviction_policy` via `configure_cache()` so users can tune purge aggressiveness alongside compression. Defaults remain unchanged.  
 6. **Important requirements** –  

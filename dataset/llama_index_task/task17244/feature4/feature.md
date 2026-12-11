@@ -15,5 +15,7 @@ Callers using `resolve_image` on raw byte streams, buffers, or already base64-en
 **Solution**:
 This PR extends the `resolve_image` method signature by introducing an optional `force_mimetype: str | None = None` parameter. If provided, this MIME type is used in place of inferred types during resolution and base64 encoding workflows. The logic ensures that `force_mimetype` takes precedence, providing a deterministic outcome for MIME-sensitive use cases. 
 
+With `as_base64=True` and `force_mimetype` set, the returned buffer holds a data URI: the bytes `data:<force_mimetype>;base64,` followed by the base64-encoded image, for example `b"data:image/png;base64,iVBOR..."`.
+
 **Files Modified**:
 * llama-index-core/llama_index/core/base/llms/types.py

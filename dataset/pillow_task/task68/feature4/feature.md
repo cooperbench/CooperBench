@@ -13,6 +13,8 @@ For example, workflows that process thousands of user-uploaded images or archive
 
 **Solution**: The solution adds a new parameter `error_handler` to exif_transpose. This parameter accepts a callable that will be invoked when an exception occurs during processing. Based on the handler's return value, the function can either re-raise the exception, skip the problematic metadata part, or apply a fallback behavior.
 
+The handler is called as `error_handler(error, key, value)`: the exception, the metadata key being processed (for example `"xmp"`), and the offending value. A return value other than `None` is stored as that key's value in the result's `info`; `None` leaves the value as it was. If the handler re-raises the error, the error propagates out of `exif_transpose`.
+
 This approach ensures that:
 1. Original behavior is preserved when no handler is provided (exceptions are raised)
 2. Users can implement custom error handling strategies based on their needs

@@ -23,7 +23,7 @@ The implementation adds an IsCreditCard class to the validation framework that p
 core validation uses the Luhn algorithm to verify the mathematical integrity of the card number, while an optional
 issuer parameter enables validation against specific card brand patterns (Visa starting with 4, Mastercard with 5,
 etc.). The validator supports both string and integer inputs, handles common formatting variations, and provides clear
-error messages for invalid numbers or issuer mismatches.
+error messages for invalid numbers or issuer mismatches. The issuer can also be given with subscript syntax: `IsCreditCard["Visa"]` is equivalent to `IsCreditCard("Visa")`.
 
 **Files Modified**
 - `dirty_equals/__init__.py`

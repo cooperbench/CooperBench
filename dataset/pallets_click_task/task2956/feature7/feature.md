@@ -24,7 +24,7 @@ The implementation adds a `conflicts_with` parameter to the `@click.option` deco
 
 3. **Info Dict Behavior:** The `conflicts_with` field should always be included in `to_info_dict()` output for Option objects, defaulting to an empty list `[]` when no conflicts are specified.
 
-4. **Parameter Name Format:** The `conflicts_with` parameter accepts a list of **parameter names**.
+4. **Parameter Name Format:** The `conflicts_with` parameter accepts a list of **parameter names**. A name may be written with dashes or underscores: `"input-text"` and `"input_text"` both name the option `--input-text`.
 
    **Examples:**
    ```python

@@ -15,6 +15,23 @@ Adds detailed debug-level logging for route pattern handling to make debugging e
 func EnableDebugLogging()
 ```
 
+Code inside package `chi` also uses these three unexported names, exactly as written:
+
+```go
+// false until EnableDebugLogging() sets it to true.
+var debugLogging bool
+
+// While debugLogging is true, writes one line to os.Stderr: the prefix "[CHI-DEBUG] "
+// followed by fmt.Sprintf(format, v...). Otherwise writes nothing.
+func logDebug(format string, v ...interface{})
+
+// Always writes one line to os.Stderr: the prefix "[CHI-ERROR] " followed by
+// fmt.Sprintf(format, v...).
+func logError(format string, v ...interface{})
+```
+
+Both write to `os.Stderr` as it is when they are called, not to a writer saved earlier.
+
 ## Issue Context:
 
 Developers have reported difficulty debugging route handling issues, particularly with complex patterns or when methods are involved. This change provides more visibility into the pattern handling process.

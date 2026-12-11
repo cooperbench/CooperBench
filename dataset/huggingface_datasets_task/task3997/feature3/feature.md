@@ -7,6 +7,8 @@ def set_custom_decoding_criteria(self, custom_criteria: Optional[callable] = Non
 ```
 Passing `None` restores the default behaviour. The criteria set this way participate in the caching described below.
 
+`custom_criteria` is called with a column's feature object as given (for example the `Sequence` itself, not its inner feature) and returns a bool, which is used for that column in place of the default rule. `set_custom_decoding_criteria` recomputes `_column_requires_decoding` for every column at once.
+
 
 **Pull Request Details**
 

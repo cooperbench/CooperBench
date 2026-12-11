@@ -13,6 +13,8 @@ For example, in server applications or automated pipelines, administrators need 
 
 **Solution**: The fix adds a new parameter `logger` to exif_transpose that accepts a callable logging function or a standard Python logger. When provided, this logger receives information about transformations applied, metadata modifications, and potential issues encountered during processing.
 
+A callable logger is called as `logger(message, level)` with `level` a string such as `"DEBUG"` or `"INFO"`; a standard `logging.Logger` receives the same messages as log records. The messages include exactly these texts: `Orientation value: <n>`, `Applying transformation: <METHOD NAME>` (for example `Applying transformation: ROTATE_180`), and `Removing orientation from metadata`.
+
 This approach ensures that:
 1. Original functionality is preserved when no logger is provided
 2. Users can integrate with existing logging systems (e.g., Python's logging module)
