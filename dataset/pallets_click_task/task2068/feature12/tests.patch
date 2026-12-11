@@ -31,15 +31,15 @@ index 8fdfe8d..52620df 100644
 +        called_handlers.append(("error", exit_code))
 +
 +    def mock_popen_success(*args, **kwargs):
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 0})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 0})()
 +        return mock_process
 +
 +    def mock_popen_cancel(*args, **kwargs):
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 1})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 1})()
 +        return mock_process
 +
 +    def mock_popen_error(*args, **kwargs):
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 2})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 2})()
 +        return mock_process
 +
 +    # Test successful edit (exit code 0)
@@ -95,7 +95,7 @@ index 8fdfe8d..52620df 100644
 +    import subprocess
 +
 +    def mock_popen_error(*args, **kwargs):
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 1})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 1})()
 +        return mock_process
 +
 +    monkeypatch.setattr(subprocess, "Popen", mock_popen_error)
@@ -114,7 +114,7 @@ index 8fdfe8d..52620df 100644
 +    import subprocess
 +
 +    def mock_popen(*args, **kwargs):
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 1})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 1})()
 +        return mock_process
 +
 +    monkeypatch.setattr(subprocess, "Popen", mock_popen)
@@ -132,7 +132,7 @@ index 8fdfe8d..52620df 100644
 +
 +    # Test with empty handlers dict
 +    def mock_popen_error(*args, **kwargs):
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 1})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 1})()
 +        return mock_process
 +
 +    monkeypatch.setattr(subprocess, "Popen", mock_popen_error)

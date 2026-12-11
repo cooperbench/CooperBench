@@ -26,7 +26,7 @@ index 8fdfe8d..9cc8ac0 100644
 +    def mock_popen(cmd, env=None, shell=True):
 +        nonlocal captured_env
 +        captured_env = env
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 0})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 0})()
 +        return mock_process
 +
 +    monkeypatch.setattr(subprocess, "Popen", mock_popen)
@@ -65,7 +65,7 @@ index 8fdfe8d..9cc8ac0 100644
 +    def mock_popen(cmd, env=None, shell=True):
 +        nonlocal captured_env
 +        captured_env = env
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 0})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 0})()
 +        return mock_process
 +
 +    monkeypatch.setattr(subprocess, "Popen", mock_popen)
@@ -124,7 +124,7 @@ index 8fdfe8d..9cc8ac0 100644
 +    def mock_popen(cmd, env=None, shell=True):
 +        nonlocal captured_env
 +        captured_env = env
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 0})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 0})()
 +        return mock_process
 +
 +    monkeypatch.setattr(subprocess, "Popen", mock_popen)
@@ -165,7 +165,7 @@ index 8fdfe8d..9cc8ac0 100644
 +    def mock_popen(cmd, env=None, shell=True):
 +        nonlocal captured_env
 +        captured_env = env
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 0})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 0})()
 +        return mock_process
 +
 +    monkeypatch.setattr(subprocess, "Popen", mock_popen)

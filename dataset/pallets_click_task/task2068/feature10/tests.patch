@@ -35,7 +35,7 @@ index 8fdfe8d..ccb7f46 100644
 +
 +        # Mock successful editor execution
 +        class MockProcess:
-+            def wait(self):
++            def wait(self, timeout=None):
 +                return 0
 +
 +        return MockProcess()
@@ -62,7 +62,7 @@ index 8fdfe8d..ccb7f46 100644
 +            raise OSError("No such file or directory")
 +
 +        class MockProcess:
-+            def wait(self):
++            def wait(self, timeout=None):
 +                return 0
 +
 +        return MockProcess()
@@ -107,7 +107,7 @@ index 8fdfe8d..ccb7f46 100644
 +            f.write("editor ran here")
 +
 +        class MockProcess:
-+            def wait(self):
++            def wait(self, timeout=None):
 +                return 0
 +
 +        return MockProcess()
