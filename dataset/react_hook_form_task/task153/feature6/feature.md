@@ -28,6 +28,7 @@ Enhance `handleSubmit` to allow passing an arbitrary context value when invoking
     *   When calling `options.transformData`, pass the `context` as the second argument: `await options.transformData(fieldValues, context)`.
     *   When calling `onValid`, pass the `context` as the third argument: `await onValid(dataToPassToOnValid as any, e, context)`.
     *   When calling `onInvalid`, pass the `context` as the third argument: `await onInvalid({ ..._formState.errors }, e, context)`.
+    *   At run time `onValid` may be `undefined`, as `onInvalid` may: call it only when it is defined. The function that `handleSubmit(undefined)` returns must still resolve without throwing, with or without a context.
 
 **Benefits**:
 *   Provides a type-safe way to pass arbitrary data required by submission logic.

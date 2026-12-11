@@ -20,7 +20,7 @@ index fcb1672d..64606f44 100644
  
 -    def __init__(self, compiled_grammar: str):
 -        """
-+    def __init__(self, compiled_grammar: str, tensor_library_name: str):
++    def __init__(self, compiled_grammar: str, tensor_library_name: str = "torch"):
 +        """Initialize with compiled grammar and tensor library type.
 +
          Parameters

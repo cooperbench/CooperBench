@@ -22,7 +22,7 @@ The custom processor must implement the following interface:
 
 ```python
 class XGrammarLogitsProcessor(OutlinesLogitsProcessor):
-    def __init__(self, compiled_grammar: str, tensor_library_name: str):
+    def __init__(self, compiled_grammar: str, tensor_library_name: str = "torch"):
         """Initialize with compiled grammar and tensor library type."""
         
     def reset(self):
@@ -31,6 +31,8 @@ class XGrammarLogitsProcessor(OutlinesLogitsProcessor):
     def process_logits(self, input_ids: TensorType, logits: TensorType) -> TensorType:
         """Apply grammar constraints to logits and return biased logits."""
 ```
+
+`tensor_library_name` defaults to `"torch"`: `XGrammarLogitsProcessor(compiled_grammar)`, with one argument, must keep working.
 
 #### Public Attributes (Read-Only)
 The following attributes should be accessible for testing and introspection:
@@ -69,6 +71,7 @@ The following attributes should be accessible for testing and introspection:
 3. **Dynamic Setup**:
    - Initialize processing components during first token processing
    - Determine batch size and vocabulary size from input tensors
+   - `process_logits` may be called with logits that have fewer columns than the tokenizer's vocabulary (for example 100 or 1,000 columns against a 50,257-token vocabulary); it must return logits of the same shape without raising
    - Use `import xgrammar as xgr` for XGrammar access
 
 4. **Token Processing**:
@@ -106,8 +109,7 @@ When an unsupported tensor library name is provided to `XGrammarLogitsProcessor`
 #### Model Type Support Errors
 When unsupported model types are passed to `XGrammarBackend`:
 - **Error Type**: `ValueError`
-- **Current Error Message**: `"The xgrammar backend only supports Transformers models"`
-- **Future Error Message**: `"The xgrammar backend only supports Transformers and MLXLM models"`
+- **Exact Error Message**: `"The xgrammar backend only supports Transformers models"` (the existing message, unchanged)
 
 ## Additional Requirements
 

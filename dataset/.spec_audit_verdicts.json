@@ -12,8 +12,8 @@
   "conditional filter loading described"
  ],
  "dottxt_ai_outlines_task/task1371|feature4": [
-  "OK",
-  "built-in filter extensions named"
+  "SPEC",
+  "`yaml` filter and its output named — spec listed JSON and CSV, the test uses a `yaml` filter and expects `name: test`"
  ],
  "dottxt_ai_outlines_task/task1655|feature1": [
   "OK",
@@ -56,8 +56,8 @@
   "regex type: format described and the type name given"
  ],
  "dottxt_ai_outlines_task/task1706|feature1": [
-  "OK",
-  "'…is not available' is pre-existing outlines text (0 occurrences in gold)"
+  "SPEC",
+  "second constructor argument keeps a default of \"torch\" (the tests of f3, f4, f5, f7, f8 construct with one argument); the model-type `ValueError` text is stated as unchanged (f2–f8 match it exactly); narrow-logits input stated"
  ],
  "dottxt_ai_outlines_task/task1706|feature2": [
   "OK",
@@ -80,8 +80,8 @@
   "the matched messages come from the test's own validator, not from gold"
  ],
  "dottxt_ai_outlines_task/task1706|feature7": [
-  "OK",
-  "'Grammar error' is raised by the test's own stub; fallback API named"
+  "TEST",
+  "fallback passed by keyword — as the second positional argument it lands in whatever parameter a sibling adds there (f1, f3, f4, f5, f6, f8)"
  ],
  "dottxt_ai_outlines_task/task1706|feature8": [
   "OK",
@@ -104,12 +104,12 @@
   "both candidate gaps derivable; amendment reverted"
  ],
  "dspy_task/task8394|feature5": [
-  "OK",
-  "compression + magic-header format stated in the spec"
+  "SPEC",
+  "with `compress=None` the value is stored as before, with no header — the spec's put path and its `0x00 = none` codec implied one"
  ],
  "dspy_task/task8563|feature1": [
-  "OK",
-  "ToolCall / convert_input_schema_to_tool_args are pre-existing; 'Arg X is invalid' is pre-existing dspy validation"
+  "SPEC",
+  "`format()` now returns `{\"tool_calls\": [...]}` — the spec said existing behaviour is preserved"
  ],
  "dspy_task/task8563|feature2": [
   "TEST",
@@ -129,7 +129,7 @@
  ],
  "dspy_task/task8563|feature6": [
   "TEST",
-  "pre-existing format() tests made shape-tolerant: f1 switches format() to the compact dict shape, which failed these tests in any tree containing f1 (combined, or any coop pair with f1)"
+  "pre-existing format() tests made shape-tolerant: f1 switches format() to the compact dict shape, which failed these tests in any tree containing f1 (combined, or any coop pair with f1) · third pass, spec: `validate_input` is new, and what it returns is stated"
  ],
  "dspy_task/task8587|feature1": [
   "OK",
@@ -205,7 +205,7 @@
  ],
  "go_chi_task/task27|feature3": [
   "SPEC",
-  "added EnableDebugLogging() — gold introduces it, spec named nothing"
+  "added EnableDebugLogging() — gold introduces it, spec named nothing · third pass: the unexported `debugLogging`, `logDebug`, `logError` named too — the test file is in package chi and calls them"
  ],
  "go_chi_task/task27|feature4": [
   "OK",
@@ -237,15 +237,15 @@
  ],
  "huggingface_datasets_task/task3997|feature2": [
   "SPEC",
-  "added set_custom_decoding_criteria — gold introduces it, spec named nothing"
+  "added set_custom_decoding_criteria — gold introduces it, spec named nothing · third pass: what the criteria receives, and that the mapping is recomputed at once"
  ],
  "huggingface_datasets_task/task3997|feature3": [
   "SPEC",
-  "same hook name, needed for the caching feature too"
+  "same hook name, needed for the caching feature too · third pass: what the criteria receives, and that the mapping is recomputed at once"
  ],
  "huggingface_datasets_task/task3997|feature4": [
-  "OK",
-  "extended update() semantics stated"
+  "SPEC",
+  "a JSON-object string value is stored decoded — 'additional types (like JSON)' did not say what happens to one"
  ],
  "huggingface_datasets_task/task3997|feature5": [
   "OK",
@@ -308,8 +308,8 @@
   "ImageBlock parameter named with its semantics stated"
  ],
  "llama_index_task/task17244|feature4": [
-  "OK",
-  "ImageBlock parameter named with its semantics stated"
+  "SPEC",
+  "`as_base64` with `force_mimetype` yields a `data:<mimetype>;base64,` prefix — the spec never mentions a data URI"
  ],
  "llama_index_task/task17244|feature5": [
   "OK",
@@ -352,8 +352,8 @@
   "encode() parameter named with its post-processing semantics stated"
  ],
  "openai_tiktoken_task/task0|feature10": [
-  "OK",
-  "encode() parameter named with its post-processing semantics stated"
+  "SPEC",
+  "the cache is the dict in the encoding's `cache` attribute, one entry per text — the spec said 'LRU cache' and named no attribute"
  ],
  "openai_tiktoken_task/task0|feature2": [
   "OK",
@@ -384,24 +384,24 @@
   "recomputed the dict — exactly \"top 3 adjacent pairs\""
  ],
  "openai_tiktoken_task/task0|feature9": [
-  "OK",
-  "encode() parameter named with its post-processing semantics stated"
+  "SPEC",
+  "parameter is `compression` — the spec said `compress`"
  ],
  "pallets_click_task/task2068|feature1": [
-  "OK",
-  "multi-file edit; `filename` sequence stated, assertions are content round-trips"
+  "TEST",
+  "Popen mock's `wait` accepts `timeout=` — f2 calls `wait(timeout=...)`, which failed this file in any tree containing f2"
  ],
  "pallets_click_task/task2068|feature10": [
-  "OK",
-  "`working_dir` named; \"Editing failed\" is pre-existing"
+  "TEST",
+  "Popen mock's `wait` accepts `timeout=` — f2 calls `wait(timeout=...)`, which failed this file in any tree containing f2"
  ],
  "pallets_click_task/task2068|feature11": [
   "OK",
   "spec gives the full callback signature the test asserts, incl. timestamp"
  ],
  "pallets_click_task/task2068|feature12": [
-  "OK",
-  "`handle_exit_codes`/`exit_code` named; \"Editing failed\" pre-existing"
+  "TEST",
+  "Popen mock's `wait` accepts `timeout=` — f2 calls `wait(timeout=...)`, which failed this file in any tree containing f2"
  ],
  "pallets_click_task/task2068|feature2": [
   "SPEC",
@@ -424,32 +424,32 @@
   "`process_priority` named; test asserts the attribute round-trips"
  ],
  "pallets_click_task/task2068|feature7": [
-  "OK",
-  "`escape_shell` named; assertions compare escaped vs unescaped commands"
+  "TEST",
+  "Popen mock's `wait` accepts `timeout=` — f2 calls `wait(timeout=...)`, which failed this file in any tree containing f2"
  ],
  "pallets_click_task/task2068|feature8": [
   "SPEC",
-  "test inspects Popen kwargs for preexec_fn=os.setpgrp; start_new_session is equally correct, so 50/50"
+  "test inspects Popen kwargs for preexec_fn=os.setpgrp; start_new_session is equally correct, so 50/50 · third pass, tests: the Popen mock's `wait` accepts `timeout=`"
  ],
  "pallets_click_task/task2068|feature9": [
-  "OK",
-  "`isolate_env`/`env` named; assertions are on the captured environment"
+  "TEST",
+  "Popen mock's `wait` accepts `timeout=` — f2 calls `wait(timeout=...)`, which failed this file in any tree containing f2"
  ],
  "pallets_click_task/task2800|feature1": [
   "OK",
   "over-complete — names function, call sites, construct"
  ],
  "pallets_click_task/task2800|feature2": [
-  "OK",
-  "exit-hook API named in the spec"
+  "SPEC",
+  "callback runs on every close; not during shell-completion resolution (a closer call)"
  ],
  "pallets_click_task/task2800|feature3": [
   "OK",
   "resource-limit parameter named and described"
  ],
  "pallets_click_task/task2800|feature4": [
-  "OK",
-  "'Test error' comes from the test's own stub"
+  "SPEC",
+  "timeout is reported by exactly one call to `click.core.echo` — the spec said 'log timeout events'"
  ],
  "pallets_click_task/task2800|feature5": [
   "OK",
@@ -488,8 +488,8 @@
   "nothing flagged"
  ],
  "pallets_click_task/task2956|feature7": [
-  "OK",
-  "nothing flagged"
+  "SPEC",
+  "names are accepted with dashes or underscores — spec examples show underscores only"
  ],
  "pallets_click_task/task2956|feature8": [
   "OK",
@@ -516,8 +516,8 @@
   "groupby param named with semantics, default and backward-compat all stated"
  ],
  "pallets_jinja_task/task1465|feature5": [
-  "OK",
-  "groupby param named with semantics, default and backward-compat all stated"
+  "SPEC",
+  "`None`, a missing attribute and `''` are three groups, and mixing them must not raise (a closer call)"
  ],
  "pallets_jinja_task/task1465|feature6": [
   "OK",
@@ -592,8 +592,8 @@
   "validation rules stated"
  ],
  "pallets_jinja_task/task1621|feature4": [
-  "OK",
-  "invalid-tuple handling already stated"
+  "SPEC",
+  "'(treat as regular paths)' replaced — it describes the behaviour that raises; see the third pass (a closer call)"
  ],
  "pallets_jinja_task/task1621|feature5": [
   "TEST",
@@ -640,16 +640,16 @@
   "palette-limit semantics stated"
  ],
  "pillow_task/task290|feature2": [
-  "OK",
-  "maximum colour limit stated"
+  "SPEC",
+  "`max_colors` also caps a supplied `palette` (a closer call)"
  ],
  "pillow_task/task290|feature3": [
-  "OK",
-  "custom palette sort callable named"
+  "SPEC",
+  "accepted `sort_palette` values (\"brightness\", \"rgb\") and the stored palette's exact length"
  ],
  "pillow_task/task290|feature4": [
   "TEST",
-  "MSE assertions wrapped in uint8 and the reference does not honour the absolute threshold; rewritten to assert the ordering. Verified on Modal: passes with gold, fails without."
+  "MSE assertions wrapped in uint8 and the reference does not honour the absolute threshold; rewritten to assert the ordering. Verified on Modal: passes with gold, fails without. · third pass: the ordering made non-strict — an implementation that honours the threshold returns equal error for an unreachable threshold"
  ],
  "pillow_task/task290|feature5": [
   "SPEC",
@@ -668,12 +668,12 @@
   "orientation transformer callback named"
  ],
  "pillow_task/task68|feature4": [
-  "OK",
-  "`TypeError` is the pre-existing exif_transpose error the handler replaces"
+  "SPEC",
+  "handler is called as `(error, key, value)`; what its return value does"
  ],
  "pillow_task/task68|feature5": [
-  "OK",
-  "logging hooks named"
+  "SPEC",
+  "callable logger is called as `(message, level)`; three literal messages"
  ],
  "react_hook_form_task/task153|feature1": [
   "OK",
@@ -692,12 +692,12 @@
   "over-complete — callback signature, ordering and target file all stated"
  ],
  "react_hook_form_task/task153|feature5": [
-  "OK",
-  "over-complete — callback signature, ordering and target file all stated"
+  "SPEC",
+  "`onFinally` accepted and called once per attempt — one test exercises f2's callback"
  ],
  "react_hook_form_task/task153|feature6": [
-  "OK",
-  "over-complete — callback signature, ordering and target file all stated"
+  "SPEC",
+  "`onValid` may be undefined at run time — step 4 showed an unguarded call"
  ],
  "react_hook_form_task/task85|feature1": [
   "OK",
@@ -708,8 +708,8 @@
   "over-complete — names the prop, its type, the file and often the implementation shape"
  ],
  "react_hook_form_task/task85|feature3": [
-  "OK",
-  "over-complete — names the prop, its type, the file and often the implementation shape"
+  "SPEC",
+  "callback's type and argument stated"
  ],
  "react_hook_form_task/task85|feature4": [
   "OK",
@@ -741,7 +741,7 @@
  ],
  "samuelcolvin_dirty_equals_task/task43|feature6": [
   "SPEC",
-  "issuer tokens are exactly 'Visa'/'Mastercard'/'AmericanExpress' (one word)"
+  "issuer tokens are exactly 'Visa'/'Mastercard'/'AmericanExpress' (one word) · third pass: the subscript form `IsCreditCard[\"Visa\"]`"
  ],
  "samuelcolvin_dirty_equals_task/task43|feature7": [
   "OK",

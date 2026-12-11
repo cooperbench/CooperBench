@@ -12,5 +12,7 @@ Currently, the groupby filter includes all items in the grouping operation, even
 **Solution**: 
 The implementation adds an `include_empty` parameter with a default value of `True` to maintain backward compatibility. When set to `False`, the filter evaluates each item's grouping attribute and skips items where the attribute is None, empty string, or evaluates to a falsy value. The filtering occurs during the grouping phase, ensuring that empty groups are never created rather than being filtered out afterward. This approach is more efficient and provides cleaner template logic.
 
+With `include_empty=True` (the default), grouping must succeed when the attribute values mix `None`, missing attributes and strings. Items whose value is `None` form their own group, rendered as `None`, apart from the items that lack the attribute and from the items whose value is an empty string.
+
 **Files Modified**
 - `src/jinja2/filters.py`

@@ -24,7 +24,7 @@ index 8fdfe8d..af438d2 100644
 +
 +    def mock_popen(cmd, *args, **kwargs):
 +        calls.append((cmd, kwargs.get("shell", True)))
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 0})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 0})()
 +        return mock_process
 +
 +    monkeypatch.setattr(subprocess, "Popen", mock_popen)
@@ -82,7 +82,7 @@ index 8fdfe8d..af438d2 100644
 +
 +    def mock_popen(cmd, *args, **kwargs):
 +        calls.append((cmd, kwargs.get("shell", True)))
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 0})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 0})()
 +        return mock_process
 +
 +    monkeypatch.setattr(subprocess, "Popen", mock_popen)
@@ -135,7 +135,7 @@ index 8fdfe8d..af438d2 100644
 +
 +    def mock_popen(cmd, *args, **kwargs):
 +        calls.append(cmd)
-+        mock_process = type("MockProcess", (), {"wait": lambda self: 0})()
++        mock_process = type("MockProcess", (), {"wait": lambda self, timeout=None: 0})()
 +        return mock_process
 +
 +    monkeypatch.setattr(subprocess, "Popen", mock_popen)

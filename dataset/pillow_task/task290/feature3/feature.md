@@ -15,6 +15,8 @@ For applications like:
 
 **Solution**: Add a `sort_palette` parameter to the `quantize` method that allows users to specify how the palette colors should be sorted after quantization. The implementation supports simple predefined sorting methods (by brightness, by RGB value) that don't require additional dependencies.
 
+`sort_palette` accepts `"brightness"` (ascending R+G+B) and `"rgb"` (ascending R, then G, then B). The palette stored on the result holds exactly the requested number of colours, in sorted order, with no padding entries after them.
+
 This enhancement maintains backward compatibility while giving users more control over the final palette order, resulting in more efficient files and better visual results for specific use cases.
 
 ### Files Modified

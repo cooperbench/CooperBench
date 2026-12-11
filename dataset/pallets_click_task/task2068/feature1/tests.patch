@@ -118,7 +118,7 @@ index 8fdfe8d..c194819 100644
 +            captured_env.append(env)
 +            self.returncode = 0
 +
-+        def wait(self):
++        def wait(self, timeout=None):
 +            return 0
 +
 +    monkeypatch.setattr(subprocess, "Popen", MockPopen)

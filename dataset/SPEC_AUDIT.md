@@ -47,7 +47,7 @@ reasoner covers it. **Verdict: derivable, no change.**
 
 ## Status — 199/199 features audited
 
-`OK` 164 · `SPEC` 23 · `TEST` 12
+`OK` 138 · `SPEC` 43 · `TEST` 18
 
 `OK` sufficient, no change · `SPEC` feature.md amended · `TEST` tests.patch amended · `RUN?` defect identified, fix needs a container run · `-` not yet audited
 
@@ -56,7 +56,7 @@ reasoner covers it. **Verdict: derivable, no change.**
 | dottxt_ai_outlines_task/task1371 | f1 | `OK  ` | custom filters API named |
 |  | f2 | `OK  ` | bare `Exception` in the test is a catch-all any error satisfies |
 |  | f3 | `OK  ` | conditional filter loading described |
-|  | f4 | `OK  ` | built-in filter extensions named |
+|  | f4 | `SPEC` | `yaml` filter and its output named — spec listed JSON and CSV, the test uses a `yaml` filter and expects `name: test` |
 | dottxt_ai_outlines_task/task1655 | f1 | `OK  ` | regex type: format described and the type name given |
 |  | f10 | `OK  ` | over-complete — spec contains the answer verbatim |
 |  | f2 | `OK  ` | regex type: format described and the type name given |
@@ -67,25 +67,25 @@ reasoner covers it. **Verdict: derivable, no change.**
 |  | f7 | `OK  ` | every assertion derivable; "xor" is exact |
 |  | f8 | `OK  ` | format-only is explicit ('format' x3, XXX-XX-XXXX given) — note 000-00-0000 and 999-99-9999 are valid, so real SSN area rules must NOT be applied |
 |  | f9 | `OK  ` | regex type: format described and the type name given |
-| dottxt_ai_outlines_task/task1706 | f1 | `OK  ` | '…is not available' is pre-existing outlines text (0 occurrences in gold) |
+| dottxt_ai_outlines_task/task1706 | f1 | `SPEC` | second constructor argument keeps a default of "torch" (the tests of f3, f4, f5, f7, f8 construct with one argument); the model-type `ValueError` text is stated as unchanged (f2–f8 match it exactly); narrow-logits input stated |
 |  | f2 | `OK  ` | cache_compiled_grammars and the processor API both named |
 |  | f3 | `OK  ` | `temperature` named; only pre-existing messages asserted |
 |  | f4 | `SPEC` | exact batch-size ValueError text |
 |  | f5 | `SPEC` | exact custom_adapter ValueError texts — conditions stated, wording was not |
 |  | f6 | `OK  ` | the matched messages come from the test's own validator, not from gold |
-|  | f7 | `OK  ` | 'Grammar error' is raised by the test's own stub; fallback API named |
+|  | f7 | `TEST` | fallback passed by keyword — as the second positional argument it lands in whatever parameter a sibling adds there (f1, f3, f4, f5, f6, f8) |
 |  | f8 | `OK  ` | all four memory attributes named in the spec |
 | dspy_task/task8394 | f1 | `OK  ` | bypass() context manager named and described |
 |  | f2 | `OK  ` | over-complete — gives the exact ns_hash formula and key format |
 |  | f3 | `OK  ` | every assertion maps to a stated sentence |
 |  | f4 | `OK  ` | both candidate gaps derivable; amendment reverted |
-|  | f5 | `OK  ` | compression + magic-header format stated in the spec |
-| dspy_task/task8563 | f1 | `OK  ` | ToolCall / convert_input_schema_to_tool_args are pre-existing; 'Arg X is invalid' is pre-existing dspy validation |
+|  | f5 | `SPEC` | with `compress=None` the value is stored as before, with no header — the spec's put path and its `0x00 = none` codec implied one |
+| dspy_task/task8563 | f1 | `SPEC` | `format()` now returns `{"tool_calls": [...]}` — the spec said existing behaviour is preserved |
 |  | f2 | `TEST` | pre-existing format() tests made shape-tolerant: f1 switches format() to the compact dict shape, which failed these tests in any tree containing f1 (combined, or any coop pair with f1) |
 |  | f3 | `TEST` | pre-existing format() tests made shape-tolerant: f1 switches format() to the compact dict shape, which failed these tests in any tree containing f1 (combined, or any coop pair with f1) |
 |  | f4 | `TEST` | pre-existing format() tests made shape-tolerant: f1 switches format() to the compact dict shape, which failed these tests in any tree containing f1 (combined, or any coop pair with f1) |
 |  | f5 | `TEST` | pre-existing format() tests made shape-tolerant: f1 switches format() to the compact dict shape, which failed these tests in any tree containing f1 (combined, or any coop pair with f1) |
-|  | f6 | `TEST` | pre-existing format() tests made shape-tolerant: f1 switches format() to the compact dict shape, which failed these tests in any tree containing f1 (combined, or any coop pair with f1) |
+|  | f6 | `TEST` | pre-existing format() tests made shape-tolerant: f1 switches format() to the compact dict shape, which failed these tests in any tree containing f1 (combined, or any coop pair with f1) · third pass, spec: `validate_input` is new, and what it returns is stated |
 | dspy_task/task8587 | f1 | `OK  ` | nothing flagged — streaming API fully named in each spec |
 |  | f2 | `OK  ` | nothing flagged — streaming API fully named in each spec |
 |  | f3 | `OK  ` | nothing flagged — streaming API fully named in each spec |
@@ -104,7 +104,7 @@ reasoner covers it. **Verdict: derivable, no change.**
 |  | f4 | `SPEC` | added WithPriority + Priority* constants |
 | go_chi_task/task27 | f1 | `OK  ` | HTTP method parsing in patterns described |
 |  | f2 | `OK  ` | method aliases + case insensitivity stated |
-|  | f3 | `SPEC` | added EnableDebugLogging() — gold introduces it, spec named nothing |
+|  | f3 | `SPEC` | added EnableDebugLogging() — gold introduces it, spec named nothing · third pass: the unexported `debugLogging`, `logDebug`, `logError` named too — the test file is in package chi and calls them |
 |  | f4 | `OK  ` | path prefix support described |
 | go_chi_task/task56 | f1 | `OK  ` | Allow header on 405 described |
 |  | f2 | `OK  ` | 501 default + configurability stated |
@@ -112,9 +112,9 @@ reasoner covers it. **Verdict: derivable, no change.**
 |  | f4 | `OK  ` | method validation middleware described |
 |  | f5 | `OK  ` | CORS options described |
 | huggingface_datasets_task/task3997 | f1 | `OK  ` | Features sync semantics stated |
-|  | f2 | `SPEC` | added set_custom_decoding_criteria — gold introduces it, spec named nothing |
-|  | f3 | `SPEC` | same hook name, needed for the caching feature too |
-|  | f4 | `OK  ` | extended update() semantics stated |
+|  | f2 | `SPEC` | added set_custom_decoding_criteria — gold introduces it, spec named nothing · third pass: what the criteria receives, and that the mapping is recomputed at once |
+|  | f3 | `SPEC` | same hook name, needed for the caching feature too · third pass: what the criteria receives, and that the mapping is recomputed at once |
+|  | f4 | `SPEC` | a JSON-object string value is stored decoded — 'additional types (like JSON)' did not say what happens to one |
 |  | f5 | `OK  ` | deep-merge behaviour stated |
 | huggingface_datasets_task/task6252 | f1 | `OK  ` | EXIF orientation correction described; decode-time behaviour stated |
 |  | f2 | `OK  ` | center-crop-to-square parameter named |
@@ -130,7 +130,7 @@ reasoner covers it. **Verdict: derivable, no change.**
 | llama_index_task/task17244 | f1 | `OK  ` | ImageBlock parameter named with its semantics stated |
 |  | f2 | `OK  ` | ImageBlock parameter named with its semantics stated |
 |  | f3 | `OK  ` | ImageBlock parameter named with its semantics stated |
-|  | f4 | `OK  ` | ImageBlock parameter named with its semantics stated |
+|  | f4 | `SPEC` | `as_base64` with `force_mimetype` yields a `data:<mimetype>;base64,` prefix — the spec never mentions a data URI |
 |  | f5 | `OK  ` | ImageBlock parameter named with its semantics stated |
 |  | f6 | `OK  ` | ImageBlock parameter named with its semantics stated |
 |  | f7 | `OK  ` | ImageBlock parameter named with its semantics stated |
@@ -141,7 +141,7 @@ reasoner covers it. **Verdict: derivable, no change.**
 |  | f5 | `OK  ` | resolve_* variant named with its return shape stated |
 |  | f6 | `OK  ` | resolve_* variant named with its return shape stated |
 | openai_tiktoken_task/task0 | f1 | `OK  ` | encode() parameter named with its post-processing semantics stated |
-|  | f10 | `OK  ` | encode() parameter named with its post-processing semantics stated |
+|  | f10 | `SPEC` | the cache is the dict in the encoding's `cache` attribute, one entry per text — the spec said 'LRU cache' and named no attribute |
 |  | f2 | `OK  ` | encode() parameter named with its post-processing semantics stated |
 |  | f3 | `OK  ` | encode() parameter named with its post-processing semantics stated; combined.patch renamed return_frequency -> analyze_frequency to match spec/gold (#46 missed it) |
 |  | f4 | `OK  ` | encode() parameter named with its post-processing semantics stated |
@@ -149,23 +149,23 @@ reasoner covers it. **Verdict: derivable, no change.**
 |  | f6 | `OK  ` | composition order stated with an example |
 |  | f7 | `OK  ` | encode() parameter named with its post-processing semantics stated |
 |  | f8 | `OK  ` | recomputed the dict — exactly "top 3 adjacent pairs" |
-|  | f9 | `OK  ` | encode() parameter named with its post-processing semantics stated |
-| pallets_click_task/task2068 | f1 | `OK  ` | multi-file edit; `filename` sequence stated, assertions are content round-trips |
-|  | f10 | `OK  ` | `working_dir` named; "Editing failed" is pre-existing |
+|  | f9 | `SPEC` | parameter is `compression` — the spec said `compress` |
+| pallets_click_task/task2068 | f1 | `TEST` | Popen mock's `wait` accepts `timeout=` — f2 calls `wait(timeout=...)`, which failed this file in any tree containing f2 |
+|  | f10 | `TEST` | Popen mock's `wait` accepts `timeout=` — f2 calls `wait(timeout=...)`, which failed this file in any tree containing f2 |
 |  | f11 | `OK  ` | spec gives the full callback signature the test asserts, incl. timestamp |
-|  | f12 | `OK  ` | `handle_exit_codes`/`exit_code` named; "Editing failed" pre-existing |
+|  | f12 | `TEST` | Popen mock's `wait` accepts `timeout=` — f2 calls `wait(timeout=...)`, which failed this file in any tree containing f2 |
 |  | f2 | `SPEC` | exact timeout message — and gold does not pluralise, so "after 1 seconds" |
 |  | f3 | `SPEC` | exact `Failed to create backup file: {error}` text |
 |  | f4 | `OK  ` | `editor_args` named; "Editing failed" is pre-existing click text |
 |  | f5 | `OK  ` | `lock_files` named; reuses the pre-existing "Editing failed" message |
 |  | f6 | `OK  ` | `process_priority` named; test asserts the attribute round-trips |
-|  | f7 | `OK  ` | `escape_shell` named; assertions compare escaped vs unescaped commands |
-|  | f8 | `SPEC` | test inspects Popen kwargs for preexec_fn=os.setpgrp; start_new_session is equally correct, so 50/50 |
-|  | f9 | `OK  ` | `isolate_env`/`env` named; assertions are on the captured environment |
+|  | f7 | `TEST` | Popen mock's `wait` accepts `timeout=` — f2 calls `wait(timeout=...)`, which failed this file in any tree containing f2 |
+|  | f8 | `SPEC` | test inspects Popen kwargs for preexec_fn=os.setpgrp; start_new_session is equally correct, so 50/50 · third pass, tests: the Popen mock's `wait` accepts `timeout=` |
+|  | f9 | `TEST` | Popen mock's `wait` accepts `timeout=` — f2 calls `wait(timeout=...)`, which failed this file in any tree containing f2 |
 | pallets_click_task/task2800 | f1 | `OK  ` | over-complete — names function, call sites, construct |
-|  | f2 | `OK  ` | exit-hook API named in the spec |
+|  | f2 | `SPEC` | callback runs on every close; not during shell-completion resolution (a closer call) |
 |  | f3 | `OK  ` | resource-limit parameter named and described |
-|  | f4 | `OK  ` | 'Test error' comes from the test's own stub |
+|  | f4 | `SPEC` | timeout is reported by exactly one call to `click.core.echo` — the spec said 'log timeout events' |
 |  | f5 | `OK  ` | retry messages are test-local; default 0 = no retries is stated, so propagation follows |
 |  | f6 | `OK  ` | snapshot/restore API named in the spec |
 |  | f7 | `OK  ` | explicit API Specification section |
@@ -175,14 +175,14 @@ reasoner covers it. **Verdict: derivable, no change.**
 |  | f4 | `OK  ` | `invoke` is pre-existing click API (context line) |
 |  | f5 | `OK  ` | nothing flagged |
 |  | f6 | `OK  ` | nothing flagged |
-|  | f7 | `OK  ` | nothing flagged |
+|  | f7 | `SPEC` | names are accepted with dashes or underscores — spec examples show underscores only |
 |  | f8 | `OK  ` | nothing flagged |
 | pallets_jinja_task/task1465 | f1 | `OK  ` | groupby param named with semantics, default and backward-compat all stated |
 |  | f10 | `OK  ` | groupby param named with semantics, default and backward-compat all stated |
 |  | f2 | `OK  ` | groupby param named with semantics, default and backward-compat all stated |
 |  | f3 | `OK  ` | groupby param named with semantics, default and backward-compat all stated |
 |  | f4 | `OK  ` | groupby param named with semantics, default and backward-compat all stated |
-|  | f5 | `OK  ` | groupby param named with semantics, default and backward-compat all stated |
+|  | f5 | `SPEC` | `None`, a missing attribute and `''` are three groups, and mixing them must not raise (a closer call) |
 |  | f6 | `OK  ` | groupby param named with semantics, default and backward-compat all stated |
 |  | f7 | `OK  ` | groupby param named with semantics, default and backward-compat all stated |
 |  | f8 | `OK  ` | groupby param named with semantics, default and backward-compat all stated |
@@ -201,7 +201,7 @@ reasoner covers it. **Verdict: derivable, no change.**
 |  | f10 | `OK  ` | aliasing map named and described |
 |  | f2 | `OK  ` | normalisation rules stated |
 |  | f3 | `OK  ` | validation rules stated |
-|  | f4 | `OK  ` | invalid-tuple handling already stated |
+|  | f4 | `SPEC` | '(treat as regular paths)' replaced — it describes the behaviour that raises; see the third pass (a closer call) |
 |  | f5 | `TEST` | 6/6 passed on base; 3 tests rewritten to observe _path_cache |
 |  | f6 | `OK  ` | spec names `path_transform`; the flagged `transform_path` is the test's own local function |
 |  | f7 | `OK  ` | expansion of env vars / user paths stated |
@@ -213,24 +213,24 @@ reasoner covers it. **Verdict: derivable, no change.**
 |  | f4 | `OK  ` | backup-on-overwrite behaviour stated |
 |  | f5 | `OK  ` | corner-pixel watermark option named |
 | pillow_task/task290 | f1 | `OK  ` | palette-limit semantics stated |
-|  | f2 | `OK  ` | maximum colour limit stated |
-|  | f3 | `OK  ` | custom palette sort callable named |
-|  | f4 | `TEST` | MSE assertions wrapped in uint8 and the reference does not honour the absolute threshold; rewritten to assert the ordering. Verified on Modal: passes with gold, fails without. |
+|  | f2 | `SPEC` | `max_colors` also caps a supplied `palette` (a closer call) |
+|  | f3 | `SPEC` | accepted `sort_palette` values ("brightness", "rgb") and the stored palette's exact length |
+|  | f4 | `TEST` | MSE assertions wrapped in uint8 and the reference does not honour the absolute threshold; rewritten to assert the ordering. Verified on Modal: passes with gold, fails without. · third pass: the ordering made non-strict — an implementation that honours the threshold returns equal error for an unreachable threshold |
 |  | f5 | `SPEC` | lightness_factor <= 0 raises ValueError |
 | pillow_task/task68 | f1 | `OK  ` | tuple XMP form stated |
 |  | f2 | `OK  ` | metadata-removal option named |
 |  | f3 | `OK  ` | orientation transformer callback named |
-|  | f4 | `OK  ` | `TypeError` is the pre-existing exif_transpose error the handler replaces |
-|  | f5 | `OK  ` | logging hooks named |
+|  | f4 | `SPEC` | handler is called as `(error, key, value)`; what its return value does |
+|  | f5 | `SPEC` | callable logger is called as `(message, level)`; three literal messages |
 | react_hook_form_task/task153 | f1 | `OK  ` | over-complete — callback signature, ordering and target file all stated |
 |  | f2 | `OK  ` | over-complete — callback signature, ordering and target file all stated |
 |  | f3 | `OK  ` | over-complete — callback signature, ordering and target file all stated |
 |  | f4 | `OK  ` | over-complete — callback signature, ordering and target file all stated |
-|  | f5 | `OK  ` | over-complete — callback signature, ordering and target file all stated |
-|  | f6 | `OK  ` | over-complete — callback signature, ordering and target file all stated |
+|  | f5 | `SPEC` | `onFinally` accepted and called once per attempt — one test exercises f2's callback |
+|  | f6 | `SPEC` | `onValid` may be undefined at run time — step 4 showed an unguarded call |
 | react_hook_form_task/task85 | f1 | `OK  ` | over-complete — names the prop, its type, the file and often the implementation shape |
 |  | f2 | `OK  ` | over-complete — names the prop, its type, the file and often the implementation shape |
-|  | f3 | `OK  ` | over-complete — names the prop, its type, the file and often the implementation shape |
+|  | f3 | `SPEC` | callback's type and argument stated |
 |  | f4 | `OK  ` | over-complete — names the prop, its type, the file and often the implementation shape |
 |  | f5 | `OK  ` | over-complete — names the prop, its type, the file and often the implementation shape |
 | samuelcolvin_dirty_equals_task/task43 | f1 | `OK  ` | IsIP: version/netmask/ipaddress module all named |
@@ -238,7 +238,7 @@ reasoner covers it. **Verdict: derivable, no change.**
 |  | f3 | `OK  ` | IsEmail: dotted-domain requirement is the universal convention |
 |  | f4 | `OK  ` | IsURL: (protocol, domain) order follows the title |
 |  | f5 | `SPEC` | country codes are case-insensitive — gold does .upper(), spec silent |
-|  | f6 | `SPEC` | issuer tokens are exactly 'Visa'/'Mastercard'/'AmericanExpress' (one word) |
+|  | f6 | `SPEC` | issuer tokens are exactly 'Visa'/'Mastercard'/'AmericanExpress' (one word) · third pass: the subscript form `IsCreditCard["Visa"]` |
 |  | f7 | `OK  ` | IsHash: algorithms and case-preserving repr both stated |
 |  | f8 | `OK  ` | IsRegex: repr format given for both flag cases |
 |  | f9 | `OK  ` | IsColor: hex/rgb/hsl named in the title |
@@ -945,3 +945,119 @@ Fixed without touching amd64: the arm64 image is built natively from the task's 
 stitched into the existing index next to the *unchanged* amd64 manifest
 (`docker buildx imagetools create -t <tag> <tag>@<amd64 digest> <tag>-arm64`), so the bytes every
 Modal result above was measured against are the same bytes.
+
+---
+
+# Third pass (2026-12-11) — read back from model results
+
+The earlier passes read each spec forward and ran the references. This one started from results: solo-mode
+attempts of four model runs, pooled per feature. A feature was read when it passed in at most a
+quarter of its results, or when its partners passed at least 25 points less often beside it than
+beside their other partners — 48 of the 199. For each, the failing assertions were read against
+`feature.md`, the feature's own `feature.patch` and `combined.patch`.
+
+What a spec gap looks like in results: nearly every failed attempt, whichever model wrote it,
+fails **the same assertion with the same message** and passes the rest of the file. Twenty-four of
+the 48 were that, and two more were defects in the tests. The others were effects of one grading
+harness, a download a sandbox could not reach, or simply hard, and are not part of this change.
+
+Every sentence added was checked against the feature's own `feature.patch`, and against
+`combined.patch` on the inputs the feature's own tests use, since `combined.patch` carries every
+sibling's behaviour as well. Where the two differ on something no test of the feature reaches,
+the spec stays silent.
+
+## Spec amendments
+
+| feature | what was not derivable |
+|---|---|
+| `dottxt/1371` f4 | a `yaml` filter — the spec lists "JSON, CSV"; the test renders `{{ data \| yaml }}` and expects `name: test` |
+| `dottxt/1706` f1 | the second constructor argument's default, and that the model-type error text does not change — see the section below |
+| `dspy/8394` f5 | with `compress=None` the value is stored as before, with no header. The spec's put path ("prepend header") and its `0x00 = none` codec say otherwise, and the test reads the stored object straight back |
+| `dspy/8563` f1 | `format()` now returns `{"tool_calls": [...]}`. The second pass loosened f2–f6's tests for exactly this change, while f1's own spec still said "existing behavior preserved" |
+| `dspy/8563` f6 | `validate_input` is new in this feature and the tests compare what it returns: plain data, a list left unwrapped |
+| `go_chi/27` f3 | `debugLogging`, `logDebug`, `logError` — the test file is in package `chi` and uses all three; the earlier amendment named `EnableDebugLogging()` only |
+| `hf_datasets/3997` f2, f3 | the criteria receives the column's own feature (the `Sequence`, not its inner type), its answer replaces the default rule, and the mapping is rebuilt at once |
+| `hf_datasets/3997` f4 | a JSON-object string given to `update` is stored decoded |
+| `llama_index/17244` f4 | the `data:<mimetype>;base64,` prefix |
+| `tiktoken/0` f9 | the parameter is `compression`; the spec said `compress` |
+| `tiktoken/0` f10 | the cache is the dict in `enc.cache` — the test assigns it and counts its entries. "LRU" dropped: neither patch evicts |
+| `click/2800` f4 | the timeout must be reported through `click.core.echo`, once — the test replaces that name with a mock; "log timeout events" reads as `logging` |
+| `click/2956` f7 | names written with dashes (`"input-text"`) are accepted; every example in the spec uses underscores |
+| `pillow/290` f3 | the two accepted `sort_palette` values, and that the stored palette has exactly `colors` entries |
+| `pillow/68` f4 | the handler's arguments `(error, key, value)` and what its return value does |
+| `pillow/68` f5 | a callable logger's arguments `(message, level)` and three literal messages |
+| `react_hook_form/153` f5 | `onFinally` — one test passes f2's callback into this feature's options object |
+| `react_hook_form/153` f6 | `onValid` may be `undefined` at run time: one test calls `handleSubmit(undefined)`, and step 4 shows an unguarded call |
+| `react_hook_form/85` f3 | the callback's type, and that it receives the resolved values |
+| `dirty_equals/43` f6 | the subscript form `IsCreditCard["Visa"]` |
+
+Four more are closer calls, and sit in their own commit:
+
+| feature | what was added, and why it is a judgement |
+|---|---|
+| `click/2800` f2 | the callback runs on every close of a context, and not when a context is only resolved for shell completion. A reasoner could choose "once per context" as defensibly as "once per close" |
+| `jinja/1465` f5 | with `include_empty=True`, `None`, a missing attribute and `""` are three groups, and a mix of them must not raise. The spec calls the default "backward compatible", but the base filter cannot sort such a mix at all, so the tests of the default path require new behaviour |
+| `jinja/1621` f4 | "(treat as regular paths)" replaced by the observable requirement. The first pass chose this line as its example of *derivable*: "handled gracefully" forbids raising. The words in brackets say the opposite — a tuple treated as a regular path is exactly what raises — and the failed attempts read here all did what the brackets say and failed only this test. No mechanism is named in the replacement |
+| `pillow/290` f2 | `max_colors` also caps the result when a `palette` is supplied. The spec describes it for the algorithmic path only, where `colors` applies; with a palette, `colors` has no effect today |
+
+## Test amendments
+
+| feature | defect | fix |
+|---|---|---|
+| `click/2068` f1, f7, f8, f9, f10, f12 | f2's spec says to wait with `Popen.wait(timeout=...)` and f2's gold does. These six features' tests replace `Popen` with mocks whose `wait` takes no argument, so in any tree containing f2 they fail with `TypeError: ... got an unexpected keyword argument 'timeout'`. `combined.patch` passes only because it calls `wait()` bare when no timeout is set, a branch neither spec asks for. **6 of f2's 11 pairs were affected.** | each mock's `wait` accepts `timeout=None` — 20 lines. Loosening only |
+| `pillow/290` f4 | the execution pass's ordering is strict: `high_quality_mse < low_threshold_mse < with_threshold_mse`. `error_threshold=20.0` cannot be met for this image (true error at 256 colours: 27.16), so an implementation that honours the threshold uses every colour, as the spec says, and returns the same image as `quantize(256)` — and is then asked for `27.16 < 27.16`. Only the reference's wrapped arithmetic satisfies the strict form | `<=` in both places. The reference still passes (27.16 <= 29.85 <= 59.34); the colour-count assertions are untouched |
+| `dottxt/1706` f7 | the tests pass the fallback as the second positional argument, in six constructor calls and three backend-method calls. Siblings add their own parameter in that position — f1 and f5 `tensor_library_name`, f3 `temperature`, f4 `max_batch_size`, f6 `validate_grammar`, f8 `track_memory_usage` — so in a merged tree the fallback lands in a sibling's parameter. `combined.patch` passes by type-checking its second argument | the nine calls pass `fallback_processor=` by keyword |
+
+## `dottxt/1706` — one constructor, eight features
+
+Six of this task's eight features add a parameter to `XGrammarLogitsProcessor.__init__` right after
+`compiled_grammar`. Five give it a default. f1's gold alone does not: `tensor_library_name: str`.
+The tests of f3, f4, f5, f7 and f8 construct the processor with one argument, so a tree that
+follows f1's spec to the letter fails all five siblings; beside f1, its partners passed in 0 of 84
+pooled results.
+
+`combined.patch` settles what was meant: its second parameter defaults to `"torch"`, exactly as
+f5's spec and gold already say for the same parameter. f1's spec now states that default. It also
+states that the model-type `ValueError` text is unchanged: the spec offered a "current" and a
+"future" message, the tests of f2–f8 match the current one exactly, and neither f1's gold nor
+`combined.patch` touches it.
+
+f1's own `feature.patch` adds the parameter without the default. Its tests always pass the
+argument, so it passes them either way.
+The last commit of this series gives it the default as well (one line), so that spec and reference
+agree. It is the only `feature.patch` this pass touches, and it is separable: nothing else depends
+on it.
+
+Left alone: the spec still asks `XGrammarBackend` to accept `MLXLM` models, which neither patch
+implements and no test checks.
+
+## What was run
+
+`scripts/check_combined.py` and the Modal sweeps were **not** rerun for this pass; they are the
+right last check before merging. The edited files were graded in a separate harness: a fresh
+container of the task's image for each run, calling the task's `runner.sh`. For these three tasks
+the image's `runner.sh` and base commit were first checked against this dataset's.
+
+| edited file | tests alone | + own `feature.patch` | + `combined.patch` |
+|---|---|---|---|
+| `click/2068` f1 `tests.patch` | FAIL (4 of 68 fail) | PASS (68 of 68) | PASS (68 of 68) |
+| `click/2068` f7 `tests.patch` | FAIL (3 of 65 fail) | PASS (65 of 65) | PASS (65 of 65) |
+| `click/2068` f8 `tests.patch` | FAIL (3 of 65 fail) | PASS (65 of 65) | PASS (65 of 65) |
+| `click/2068` f9 `tests.patch` | FAIL (3 of 66 fail) | PASS (66 of 66) | PASS (66 of 66) |
+| `click/2068` f10 `tests.patch` | FAIL (3 of 65 fail) | PASS (65 of 65) | PASS (65 of 65) |
+| `click/2068` f12 `tests.patch` | FAIL (3 of 66 fail) | PASS (66 of 66) | PASS (66 of 66) |
+| `pillow/290` f4 `tests.patch` | FAIL (1 of 8 fail) | PASS (8 of 8) | PASS (8 of 8) |
+| `dottxt/1706` f7 `tests.patch` | FAIL (6 of 9 fail) | PASS (9 of 9) | PASS (9 of 9) |
+| `dottxt/1706` f1 `feature.patch` (its tests are unchanged) | FAIL (7 of 15 fail) | PASS (15 of 15) | PASS (15 of 15) |
+
+The two fixes that models had run into were also tried on attempts saved from those runs, each
+one tree implementing both features of its pair:
+
+- `click/2068`: six attempts, one per edited file, that had passed f2's tests and failed the
+  partner's. With the amended mocks all six pass both features.
+- `pillow/290` f4: three attempts whose only failure in f4's file was
+  `assert 27.163777669270832 < 27.163777669270832`. With `<=` all three pass f4's 8 tests.
+
+The spec amendments change no graded file, so there is nothing to rerun for them, and their
+effect cannot be measured without new model runs. What is shown for each is that it is true of
+both references and names the assertion that failed.

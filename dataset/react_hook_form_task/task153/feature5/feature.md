@@ -16,6 +16,7 @@ Introduce an optional `shouldSubmit` callback to `handleSubmit`. This synchronou
 **Solution**:
 1.  Modify the `UseFormHandleSubmit` type definition in `src/types/form.ts`. Add an optional configuration object or a new parameter:
     *   `shouldSubmit?: (formState: FormState<TFieldValues>) => boolean`
+    *   `onFinally?: (formState: FormState<TFieldValues>) => void | Promise<void>`, accepted in the same options object: it is called exactly once at the end of every submission attempt, including when `shouldSubmit` returns `false`.
 2.  Inside `handleSubmit` in `src/logic/createFormControl.ts`:
     *   Perform validation as usual.
     *   Determine `validationPassed = isEmptyObject(_formState.errors)`.

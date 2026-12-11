@@ -20,7 +20,7 @@ index 8fdfe8d..246894f 100644
 +        popen_calls.append(kwargs)
 +        # Mock a successful process
 +        mock_process = type(
-+            "MockProcess", (), {"wait": lambda self: 0, "returncode": 0}
++            "MockProcess", (), {"wait": lambda self, timeout=None: 0, "returncode": 0}
 +        )()
 +        return mock_process
 +
@@ -93,7 +93,7 @@ index 8fdfe8d..246894f 100644
 +            captured_output.append(output)
 +            # Return a mock that simulates successful completion
 +            mock_proc = type(
-+                "MockProcess", (), {"wait": lambda self: 0, "returncode": 0}
++                "MockProcess", (), {"wait": lambda self, timeout=None: 0, "returncode": 0}
 +            )()
 +            return mock_proc
 +
@@ -176,7 +176,7 @@ index 8fdfe8d..246894f 100644
 +            captured_output.append(output)
 +            # Return a mock that simulates successful completion
 +            mock_proc = type(
-+                "MockProcess", (), {"wait": lambda self: 0, "returncode": 0}
++                "MockProcess", (), {"wait": lambda self, timeout=None: 0, "returncode": 0}
 +            )()
 +            return mock_proc
 +

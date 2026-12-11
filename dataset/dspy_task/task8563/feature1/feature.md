@@ -25,6 +25,7 @@ These patterns are produced by multiple models (e.g., small local LMs, GPT-4o-mi
 1. **Single-object normalization** – If the parsed data is a dict with `name` and `args` keys (and no `tool_calls`), wrap it into a list under `tool_calls`.  
 2. **List normalization** – If the parsed data is a list of dicts each with `name`/`args`, wrap the list in a `{"tool_calls": <list>}` container.  
 3. **Existing behavior preserved** – If the outer `tool_calls` key exists, process as before.
+4. **`format()` output** – `ToolCalls.format()` now returns one dict, `{"tool_calls": [<call>, ...]}`, in place of the one-element list `[{"type": "tool_calls", "tool_calls": [<call>, ...]}]` it returns today. Each `<call>` is as before: `{"type": "function", "function": {"name": <name>, "arguments": <args>}}`. With no calls it returns `{"tool_calls": []}`.  
 
 **Files Modified**
 - `dspy/adapters/types/tool.py`

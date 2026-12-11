@@ -41,6 +41,7 @@ The implementation adds a `builtin_filters` parameter to the `Prompt.from_str()`
 
    **format_utils**: Data formatting filters
    - Serialization formats (JSON, CSV)
+   - A `yaml` filter beside `json`: it renders the value as YAML text, a mapping as one `key: value` line per item (`{"name": "test"}` renders as `name: test`)
    - Text formatting (indentation, wrapping)
    - HTML escaping/unescaping
 
