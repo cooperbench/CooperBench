@@ -52,7 +52,7 @@ index 1133b9f0..a6bb4ac7 100644
 +    compiled_grammar = "test_grammar"
 +    fallback_processor = MockFallbackProcessor()
 +
-+    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor)
++    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor=fallback_processor)
 +
 +    # Test that constructor accepts fallback without error
 +    assert processor is not None
@@ -74,7 +74,7 @@ index 1133b9f0..a6bb4ac7 100644
 +    compiled_grammar = "test_grammar"
 +    fallback_processor = MockFallbackProcessor()
 +
-+    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor)
++    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor=fallback_processor)
 +    processor.reset()
 +
 +    # Test that fallback processor reset was called
@@ -86,7 +86,7 @@ index 1133b9f0..a6bb4ac7 100644
 +    compiled_grammar = "test_grammar"
 +    fallback_processor = MockFallbackProcessor()
 +
-+    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor)
++    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor=fallback_processor)
 +
 +    # Mock input_ids and logits
 +    input_ids = torch.tensor([[1, 2, 3]])
@@ -109,7 +109,7 @@ index 1133b9f0..a6bb4ac7 100644
 +    compiled_grammar = "test_grammar"
 +    fallback_processor = MockFallbackProcessor()
 +
-+    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor)
++    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor=fallback_processor)
 +
 +    input_ids = torch.tensor([[1, 2, 3]])
 +    logits = torch.tensor([[0.1, 0.2, 0.3, 0.4]])
@@ -157,7 +157,7 @@ index 1133b9f0..a6bb4ac7 100644
 +    logits = torch.tensor([[0.1, 0.2, 0.3, 0.4]])
 +
 +    # Test JSON schema processor with fallback
-+    processor = backend.get_json_schema_logits_processor(json_schema, fallback_processor)
++    processor = backend.get_json_schema_logits_processor(json_schema, fallback_processor=fallback_processor)
 +    assert isinstance(processor, XGrammarLogitsProcessor)
 +    # Test that the processor actually uses the fallback when needed
 +    with patch.object(processor, 'xgr') as mock_xgr:
@@ -169,7 +169,7 @@ index 1133b9f0..a6bb4ac7 100644
 +    fallback_processor.process_called = False
 +
 +    # Test regex processor with fallback
-+    processor = backend.get_regex_logits_processor(r"[0-9]+", fallback_processor)
++    processor = backend.get_regex_logits_processor(r"[0-9]+", fallback_processor=fallback_processor)
 +    assert isinstance(processor, XGrammarLogitsProcessor)
 +    # Test that the processor actually uses the fallback when needed
 +    with patch.object(processor, 'xgr') as mock_xgr:
@@ -182,7 +182,7 @@ index 1133b9f0..a6bb4ac7 100644
 +
 +    # Test CFG processor with fallback
 +    cfg = 'root ::= "test"'
-+    processor = backend.get_cfg_logits_processor(cfg, fallback_processor)
++    processor = backend.get_cfg_logits_processor(cfg, fallback_processor=fallback_processor)
 +    assert isinstance(processor, XGrammarLogitsProcessor)
 +    # Test that the processor actually uses the fallback when needed
 +    with patch.object(processor, 'xgr') as mock_xgr:
@@ -196,7 +196,7 @@ index 1133b9f0..a6bb4ac7 100644
 +    compiled_grammar = "test_grammar"
 +
 +    # Test with None fallback processor - should re-raise errors
-+    processor = XGrammarLogitsProcessor(compiled_grammar, None)
++    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor=None)
 +    input_ids = torch.tensor([[1, 2, 3]])
 +    logits = torch.tensor([[0.1, 0.2, 0.3, 0.4]])
 +
@@ -211,7 +211,7 @@ index 1133b9f0..a6bb4ac7 100644
 +
 +    # Test empty input handling with fallback
 +    fallback_processor = MockFallbackProcessor()
-+    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor)
++    processor = XGrammarLogitsProcessor(compiled_grammar, fallback_processor=fallback_processor)
 +
 +    # Test with minimal tensors
 +    input_ids = torch.tensor([[1]])
