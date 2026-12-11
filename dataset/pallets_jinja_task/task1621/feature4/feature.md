@@ -41,7 +41,7 @@ Introduce an optional priority system for search paths in `FileSystemLoader`. Th
 - **Priority Sorting**: Higher numeric values have higher priority (e.g., priority 100 > priority 10 > priority 0)
 - **Stable Sorting**: When multiple paths have the same priority, maintain their original order
 - **Type Safety**: Handle both string paths and `(path, priority)` tuples in the same list
-- **Error Handling**: Invalid tuple formats should be handled gracefully (treat as regular paths)
+- **Error Handling**: Invalid tuple formats should be handled gracefully: a tuple of any other length, such as `("dir",)` or `("dir", 50, "extra")`, must not make the constructor raise, and templates must still load from the other paths
 - **Negative Priorities**: Support negative priority values (they should work correctly in the sorting)
 - **Mixed Usage**: Allow mixing regular string paths with priority tuples in the same `searchpath` list
 
