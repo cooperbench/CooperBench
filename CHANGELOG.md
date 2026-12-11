@@ -28,6 +28,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `huggingface-datasets:task3997`), so those 13 features could not run on an arm64 Docker host at
   all. arm64 images were built natively and added to the existing indexes alongside the untouched
   amd64 manifests.
+- **Third spec-audit pass, read back from model results.** Solo-mode attempts of four model runs
+  were pooled per feature. A feature was read when it passed in at most a quarter of its results,
+  or when its partners passed at least 25 points less often beside it than beside their other
+  partners: 48 of the 199. 21 `feature.md` files now state something their hidden tests assert
+  that the spec did not say.
+  Four more are closer calls, in a commit of their own (`pallets_click/2800` f2,
+  `pallets_jinja/1465` f5, `pallets_jinja/1621` f4, `pillow/290` f2).
+  Three test defects are fixed in 8 `tests.patch` files: `pallets_click/2068` f1, f7, f8, f9, f10
+  and f12 (their `Popen` mocks rejected the `wait(timeout=...)` that f2's spec asks for, so they
+  failed beside an f2 written to its spec — **6 of f2's 11 pairs**), `pillow/290` f4 (a strict
+  ordering that only the reference's wrapped arithmetic satisfied) and `dottxt_ai_outlines/1706`
+  f7 (the fallback processor was passed positionally, where siblings add a parameter of their
+  own).
+  One `feature.patch` changes, by one line: `dottxt_ai_outlines/1706` f1 gives
+  `tensor_library_name` the default of `"torch"` that f5 and `combined.patch` already have; its
+  tests pass either way.
+  No `combined.patch` changed. Each edited file was run for its feature: its tests fail on the
+  base commit and pass with the feature's gold and with `combined.patch`. The full
+  `check_gradeable.py` and `check_combined.py` sweeps were not rerun. Reasoning in
+  `dataset/SPEC_AUDIT.md` ("Third pass").
 
 ### Added
 
