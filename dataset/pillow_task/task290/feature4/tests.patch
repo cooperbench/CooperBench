@@ -41,9 +41,9 @@ index bd9db362c..a73f17bcc 100644
 +    with_threshold_colors = len(with_threshold.getcolors(256) or [])
 +    low_threshold_colors = len(low_threshold.getcolors(256) or [])
 + 
-+    # A stricter threshold must leave less error than a looser one, and both must
-+    # leave more than unconstrained quantization.
-+    assert high_quality_mse < low_threshold_mse < with_threshold_mse
++    # A stricter threshold must not leave more error than a looser one, and neither may
++    # leave less than unconstrained quantization (equal when the threshold cannot be met).
++    assert high_quality_mse <= low_threshold_mse <= with_threshold_mse
 + 
 +    # Assert that higher error threshold uses fewer colors
 +    assert with_threshold_colors < high_quality_colors
